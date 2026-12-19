@@ -5,9 +5,17 @@
   "main": "",
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "tsc",
     "format": "prettier --write --ignore-unknown .",
     "format:check": "prettier --check --ignore-unknown .",
     "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anfsity/Iroha.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [],
   "author": "Anfsity",
