@@ -6,6 +6,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import colors from "colors";
 import { Logger, sanitizeContext, serializeError } from "../src/logger.js";
 
 const temporaryDirectories: string[] = [];
@@ -49,7 +50,9 @@ describe("structured logger", () => {
   it("keeps the colored log level valid in a TTY", () => {
     let output = "";
     const previousIsTTY = process.stdout.isTTY;
+    const previousColorsEnabled = colors.enabled;
     process.stdout.isTTY = true;
+    colors.enable();
     const write = vi.spyOn(process.stdout, "write").mockImplementation(((
       chunk: string | Uint8Array,
     ) => {
@@ -65,6 +68,11 @@ describe("structured logger", () => {
     } finally {
       write.mockRestore();
       process.stdout.isTTY = previousIsTTY;
+      if (previousColorsEnabled) {
+        colors.enable();
+      } else {
+        colors.disable();
+      }
     }
 
     expect(output).toContain("\u001B[32mINFO");
